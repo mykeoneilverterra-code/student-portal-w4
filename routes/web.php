@@ -1,31 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CourseController;
 
-Route::get('/', fn () => view('home'));
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
-Route::get('/about', fn () => view('about'));
+Route::get('/about', [AboutController::class, 'index'])
+    ->name('about');
 
-Route::get('/courses', function () {
-    $courses = [
-        [
-            'code' => 'WEBDEV3',
-            'title' => 'Web Framework Laravel Development',
-            'units' => 5
-        ],
-        [
-            'code' => 'DBMS2',
-            'title' => 'Advanced Database Systems',
-            'units' => 3
-        ],
-        [
-            'code' => 'SE1',
-            'title' => 'Software Engineering 1',
-            'units' => 3
-        ],
-    ];
+Route::resource('courses', CourseController::class);
 
-    return view('courses', ['courses' => $courses]);
-});
-
-Route::get('/contact', fn () => view('contact'));
+Route::get('/contact', ContactController::class)
+    ->name('contact');
