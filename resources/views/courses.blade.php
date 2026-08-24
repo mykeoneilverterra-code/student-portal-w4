@@ -2,18 +2,18 @@
 
     <h1>Courses</h1>
 
-    <ul>
-        @forelse ($courses as $course)
-            <li>
-                {{ $course['code'] }}
-                -
-                {{ $course['title'] }}
-                -
-                {{ $course['units'] }} units
-            </li>
-        @empty
-            <li>No courses available.</li>
-        @endforelse
-    </ul>
+    @forelse ($courses as $course)
+
+        <x-course-card
+            :code="$course['code']"
+            :title="$course['title']"
+            :units="$course['units']"
+        />
+
+    @empty
+
+        <p>No courses available.</p>
+
+    @endforelse
 
 </x-layout>

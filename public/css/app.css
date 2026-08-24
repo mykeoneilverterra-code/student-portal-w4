@@ -27,3 +27,21 @@ footer {
     padding: 20px;
     border-top: 1px solid #ddd;
 }
+
+.alert {
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+}
+
+.alert-success {
+    font-weight: bold;
+}
+
+.alert-danger {
+    font-weight: bold;
+}
+
+.alert-info {
+    font-weight: bold;
+}
