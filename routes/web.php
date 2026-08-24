@@ -15,4 +15,5 @@ Route::get('/about', [AboutController::class, 'index'])
 Route::resource('courses', CourseController::class);
 
 Route::get('/contact', ContactController::class)
+    ->middleware('throttle:10,1')
     ->name('contact');
